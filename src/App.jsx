@@ -18,7 +18,9 @@ function App() {
 
   return (
     <div className="app-container">
+      {/* Aqui cambia segun el usario da click  */}
       <div className={`landing-page ${showProductList ? 'fade-out' : ''}`}>
+
         <div className="background-image"></div>
         <div className="content">
          <div className="landing_content">

@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import { useDispatch } from 'react-redux';
+import { addItem, removeItem, updateQuantity } from './CartSlice'
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    const dispatch = useDispatch;
 
     const plantsArray = [
         {
@@ -252,6 +255,16 @@ function ProductList({ onHomeClick }) {
         e.preventDefault();
         setShowCart(false);
     };
+
+    // 2 - Pase Argumento al reducer
+    const handleAddToCart = (producto) => {
+        dispatch(addItem({producto}));
+        setShowCart((viejoEstado) => ({
+            ...viejoEstado,
+            [producto.name]: true,
+        }))
+
+    };
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -275,7 +288,33 @@ function ProductList({ onHomeClick }) {
             {!showCart ? (
                 <div className="product-grid">
 
+                    {/* 1 - Recorrer el arreglo */}
+                    {plantsArray.map((p, index) => (
+                        <div key={index}>
+                            <h1>
+                                {p.category}
+                            </h1>
 
+
+                            <div className='product-list'>
+                                {plantsArray.plants.map((p, plantIndex) => (
+                                    <div className='product-card' key={plantIndex}>
+                                        <div className='product-image'>
+                                            <img
+                                                src={p.image}
+                                                alt={p.name} />
+                                        </div>
+                                        <div className='product-title'>{p.name}</div>
+                                        <div className='product-description'>{p.description}</div>
+                                        <div className='product-cost'>{p.cost}</div>
+                                        <button className='product-button' onClick={() => handleAddToCart(p)}>Anadir al carrito</button>
+                                    </div>
+                                ))}
+
+                            </div>
+
+                        </div>
+                    ))}
                 </div>
             ) : (
                 <CartItem onContinueShopping={handleContinueShopping} />
