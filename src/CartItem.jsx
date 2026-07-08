@@ -1,35 +1,66 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { removeItem, updateQuantity } from './CartSlice';
+import { removeItem, updateQuantity, addItem,  } from './CartSlice';
 import './CartItem.css';
 
 const CartItem = ({ onContinueShopping }) => {
   const cart = useSelector(state => state.cart.items);
   const dispatch = useDispatch();
 
+
   // Calculate total amount for all products in the cart
+  const calculateTotalQuantity = () => { return cart ? cart.reduce((total, item) => total + item.quantity, 0) : 0 };
+
   const calculateTotalAmount = () => {
- 
+
+   let total = 0;
+   cart.forEach((items) => {
+    if(cart){
+    total = parseFloat(items.cost.substring(1)) * items.quantity;
+  } else {
+    total = 0;
+  }});
+  
+   return total;
+
+ // return total; 
   };
 
+  const handleCheckoutShopping = (e) =>{
+  alert('Proximamente')
+  }
+
   const handleContinueShopping = (e) => {
+    onContinueShopping(e)
    
   };
 
 
 
   const handleIncrement = (item) => {
+  dispatch(updateQuantity({name: item.name, quantity: item.quantity + 1}));
+    
+
   };
 
   const handleDecrement = (item) => {
+  dispatch(updateQuantity({name: item.name, quantity: item.quantity - 1}));
+
    
   };
 
   const handleRemove = (item) => {
+  dispatch(removeItem({item}))
+  
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
+    let subTotal = 0;
+    item.forEach((items) =>{
+     subTotal = parseFloat(items.cost.substring(1)) * items.quantity
+    })
+    return subTotal; 
   };
 
   return (
