@@ -48,20 +48,19 @@ const CartItem = ({ onContinueShopping }) => {
 
 
   const handleIncrement = (item) => {
-  dispatch(updateQuantity({name: item.name, quantity: item.quantity + 1}));
+  dispatch(updateQuantity({id: item.id, quantity: item.quantity + 1}));
     
 
   };
 
   const handleDecrement = (item) => {
-  dispatch(updateQuantity({name: item.name, quantity: item.quantity - 1}));
+  dispatch(updateQuantity({id: item.id, quantity: item.quantity - 1}));
 
    
   };
 
   const handleRemove = (item) => {
-  dispatch(removeItem(item.name))
-  
+  dispatch(removeItem(item.id))
   };
 
   // Calculate total cost based on quantity for an item
@@ -79,7 +78,7 @@ const CartItem = ({ onContinueShopping }) => {
       <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount().toFixed(2)}</h2>
       <div>
         {cart.map(item => (
-          <div className="cart-item" key={item.name}>
+          <div className="cart-item" key={item.id}>
             <div className='img-contenedor'> 
             <img className="cart-item-image" src={item.img} alt={item.name} />
             </div>

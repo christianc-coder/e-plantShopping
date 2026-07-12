@@ -249,14 +249,16 @@ function ProductList({ onHomeClick }) {
 
     // 2 - Pase Argumento al reducer
     const handleAddToCart = (producto, categoryName) => { 
+        const productId = `${categoryName}-${producto.name}`;
         //Aqui se agregan el producto al carrito
         dispatch(addItem({
+            id: productId,
             name: producto.name,
             img: producto.image,
             cost: producto.cost,
         }));
         //Aqui se manda al estado para comparar despues en el jsx
-        setSelectedProduct(`${categoryName}-${producto.name}`);
+        setSelectedProduct(productId);
     };
 
     const estilo = {
