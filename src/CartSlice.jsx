@@ -12,6 +12,8 @@ export const CartSlice = createSlice({
     addItem: (state, action) => {
       const { name, img, cost } = action.payload;
       const encontrarSimilitudes = state.items.find((i) => i.name === name);
+      //Ojo Para Evitar proximos fallos cambia el identificador por ID en vez del nombre
+      //Ojo Puedes corregir esto despues
       if (encontrarSimilitudes) {
         encontrarSimilitudes.quantity++;
       } else {
@@ -22,19 +24,18 @@ export const CartSlice = createSlice({
     },
 
     //Elimina los articulos del array
-    removeItem: (state, action) => {
-      const productoLimpio = state.items.filter((i) => i.name !== action.payload);
-      if (productoLimpio) {
-        productoLimpio.quantity--;
-      }
+    removeItem: (state, action) => { // quedate con las cosas que no sean name
+    state.items = state.items.filter((i) => i.name !== action.payload);
+ 
     },
 
     //Actualiza propiedad quantity del estado
-    updateQuantity: (state, action) => {
+    updateQuantity: (state, action) => { 
       const { name, quantity } = action.payload;
-      const coincidencia = state.items.find((i) => (i.name === name));
+      const coincidencia = state.items.find((i) => i.name === name);
       if (coincidencia) {
-        coincidencia.quantity = quantity;
+        const newQuantity = Number(quantity); //Esto hace que no sea null 
+        coincidencia.quantity = Number.isNaN(newQuantity) ? coincidencia.quantity : Math.max(1, newQuantity);//<- maximo 1 
       }
     },
   },

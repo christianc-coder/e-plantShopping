@@ -23,6 +23,8 @@
   background-size: 100% 100%;
   background-position: center;
   filter: brightness(0.8);
+
+
 }
 .content {
   display: flex;
@@ -30,10 +32,14 @@
   justify-content: center;
   height: 100vh;
   width: 100vw;
- top: 100px;
+  top: 200px;
   backdrop-filter: blur(4px);
   background-color: rgba(0,0,0,0.5);
-  gap: 20px;
+  gap: 10px;
+  font-size: 5px;
+  color: #4caf50;
+  padding-left: 180px;
+
 }
 
 .landing_content {

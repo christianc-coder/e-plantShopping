@@ -1,33 +1,73 @@
-.about-us-container {
-    width: 1000px;
-    /* margin: 0 auto; */
-    /* padding: 20px; */
-    /* background-color: red; */
+.about-us-container{
+    width: 90%;
+    max-width: 500px;
+    min-width: 100px;
+    margin: 0 auto;
     text-align: justify;
+    padding-top: 100px;
+    font-size: 8px;
+    line-height: 1.5;
+    max-height: 80vh;
+    overflow-y: auto;
+    margin-left: 30px;
+  
   }
+ 
+.about-us-container::-webkit-scrollbar {
+  width: 10px;
+  height: 40px;
+  background-color: rgba(191, 245, 245, 0);
+  margin-left: 59px;
+  padding-left: 50px;
+}
+.about-us-container::-webkit-scrollbar-thumb {
+  
+  background: #3b83f6f5;
+  border-radius: 999px;
+
+  /* Hace que el thumb parezca más estrecho o más ancho */
+  border: 2px solid transparent;
+  background-clip: content-box;
+  padding-left: 60px;
+  
+
+}
+.about-us-container::-webkit-scrollbar-thumb:hover {
+  
+  background-color:  #4caf50;
+  border-radius: 999px;
+
+  /* Hace que el thumb parezca más estrecho o más ancho */
+  border: 2px solid transparent;
+  
+
+}
+.about-us-container::-webkit-scrollbar-track {
+  
+  width: 5px;
+  height: 40px;
+  background-color: rgba(255, 255, 255, 0);
+  margin: 4px 0;
+
+}
+  
   
   .about-us-heading {
-    font-size: 32px;
     font-weight: bold;
-    color: #333;
-    margin-bottom: 20px;
+  }
+  
+  .about-us-description,
+  .about-us-content {
+    font-size: 14px;
+    text-align: justify;
+    padding-right: 0;
   }
   
   .about-us-description {
-    font-size: 18px;
-    color: #666;
-    margin-bottom: 30px;
     text-align: center;
   }
   
   .about-us-content {
-    font-size: 18px;
-    margin-bottom: 20px;
+    color: inherit;
   }
-  .plant_logo_right{
-    text-align: right;
-  }
-
-  .plant_logo_left{
-    text-align: left;
-  }
+  

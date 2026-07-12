@@ -1,37 +1,47 @@
-import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { removeItem, updateQuantity, addItem,  } from './CartSlice';
+import { removeItem, updateQuantity } from './CartSlice';
 import './CartItem.css';
 
 const CartItem = ({ onContinueShopping }) => {
   const cart = useSelector(state => state.cart.items);
   const dispatch = useDispatch();
+  
+  
+/*
+  const handleHomeClick = (e) => {
+    e.preventDefault();
+    onContinueShopping(e);
+  };
+
+  const handleCartClick = (e) => {
+    e.preventDefault();
+  };
+
+  const handlePlantsClick = (e) => {
+    e.preventDefault();
+    onContinueShopping(e);
+  };
+
+*/
 
 
   // Calculate total amount for all products in the cart
-  const calculateTotalQuantity = () => { return cart ? cart.reduce((total, item) => total + item.quantity, 0) : 0 };
 
   const calculateTotalAmount = () => {
-
    let total = 0;
    cart.forEach((items) => {
-    if(cart){
-    total = parseFloat(items.cost.substring(1)) * items.quantity;
-  } else {
-    total = 0;
-  }});
-  
+    total += parseFloat(items.cost.substring(1)) * items.quantity;
+   });
    return total;
-
- // return total; 
   };
 
-  const handleCheckoutShopping = (e) =>{
-  alert('Proximamente')
+  const handleCheckoutShopping = () =>{
+  alert('Proximamente');
   }
 
   const handleContinueShopping = (e) => {
-    onContinueShopping(e)
+    onContinueShopping(e);
+
    
   };
 
@@ -50,35 +60,38 @@ const CartItem = ({ onContinueShopping }) => {
   };
 
   const handleRemove = (item) => {
-  dispatch(removeItem({item}))
+  dispatch(removeItem(item.name))
   
   };
 
   // Calculate total cost based on quantity for an item
   const calculateTotalCost = (item) => {
-    let subTotal = 0;
-    item.forEach((items) =>{
-     subTotal = parseFloat(items.cost.substring(1)) * items.quantity
-    })
-    return subTotal; 
+    let total = 0;
+    total += (parseFloat(item.cost.substring(1)) * item.quantity);
+    return total; 
   };
 
+
   return (
+    <>
+  
     <div className="cart-container">
-      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
+      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount().toFixed(2)}</h2>
       <div>
         {cart.map(item => (
           <div className="cart-item" key={item.name}>
-            <img className="cart-item-image" src={item.image} alt={item.name} />
+            <div className='img-contenedor'> 
+            <img className="cart-item-image" src={item.img} alt={item.name} />
+            </div>
             <div className="cart-item-details">
               <div className="cart-item-name">{item.name}</div>
               <div className="cart-item-cost">{item.cost}</div>
               <div className="cart-item-quantity">
-                <button className="cart-item-button cart-item-button-dec" onClick={() => handleDecrement(item)}>-</button>
+                <button type="button" className="cart-item-button cart-item-button-dec" onClick={() => handleDecrement(item)}>-</button>
                 <span className="cart-item-quantity-value">{item.quantity}</span>
-                <button className="cart-item-button cart-item-button-inc" onClick={() => handleIncrement(item)}>+</button>
+                <button type="button" className="cart-item-button cart-item-button-inc" onClick={() => handleIncrement(item)}>+</button>
               </div>
-              <div className="cart-item-total">Total: ${calculateTotalCost(item)}</div>
+              <div className="cart-item-total">Total: ${calculateTotalCost(item).toFixed(2)}</div>
               <button className="cart-item-delete" onClick={() => handleRemove(item)}>Delete</button>
             </div>
           </div>
@@ -88,12 +101,12 @@ const CartItem = ({ onContinueShopping }) => {
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1" onClick={() => handleCheckoutShopping()}>Checkout</button>
       </div>
     </div>
+    </>
   );
 };
 
 export default CartItem;
-
 

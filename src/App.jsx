@@ -13,7 +13,7 @@ function App() {
   };
 
   const handleHomeClick = () => {
-    setShowProductList(false);
+    setShowProductList(true);
   };
 
   return (
@@ -33,7 +33,7 @@ function App() {
           </button>
          </div>
           <div className="aboutus_container">
-          <AboutUs/>
+          <AboutUs/> {/*mensaje*/}
           </div>
           </div>
 
